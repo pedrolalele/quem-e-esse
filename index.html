@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOCÊ JÁ VIU?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        /* ========== ESTILOS GERAIS (MANTIDOS) ========== */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: #000; color: #fff; font-family: 'VT323', monospace;
+            font-size: 20px; line-height: 1.4; display: flex; flex-direction: column;
+            align-items: center; min-height: 100vh;
+        }
+        h1, h2, h3, .pixel-font, button { font-family: 'Press Start 2P', cursive; }
+        
+        header {
+            width: 100%; max-width: 900px; display: flex; justify-content: space-between;
+            align-items: center; padding: 20px; border-bottom: 2px dashed #444; margin-bottom: 20px;
+        }
+        .logo { font-size: 14px; letter-spacing: 2px; }
+        
+        .hero-section { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 30px; }
+        .hero-section h1 { font-size: 24px; margin-bottom: 20px; text-transform: uppercase; line-height: 1.5; }
+        
+        .imagem-container {
+            width: 300px; height: 300px; border: 4px solid #fff; border-radius: 50%;
+            overflow: hidden; margin-bottom: 20px; display: flex; justify-content: center;
+            align-items: center; background-color: #111;
+        }
+        .imagem-container img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.2); }
+        .subtexto { max-width: 600px; font-size: 22px; color: #ccc; margin-bottom: 20px; }
+        
+        nav { width: 100%; max-width: 900px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 30px; }
+        nav button {
+            background: transparent; color: #888; border: 2px solid #444;
+            padding: 10px 15px; font-size: 12px; cursor: pointer; transition: 0.2s;
+        }
+        nav button:hover, nav button.active { color: #fff; border-color: #fff; }
+        
+        main { width: 100%; max-width: 900px; padding: 0 20px; margin-bottom: 50px; }
+        .tab-content { display: none; animation: fadeIn 0.3s; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .forum-header {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 2px solid #fff; padding-bottom: 10px; margin-bottom: 20px;
+        }
+        .btn-new-post { background: #fff; color: #000; border: none; padding: 8px 12px; font-size: 10px; cursor: pointer; }
+        
+        .forum-post { border: 1px solid #333; padding: 15px; margin-bottom: 15px; background-color: #0a0a0a; }
+        .post-info {
+            display: flex; justify-content: space-between; font-size: 16px; color: #888;
+            margin-bottom: 10px; border-bottom: 1px dashed #333; padding-bottom: 5px;
+        }
+        .post-title { font-size: 20px; color: #fff; margin-bottom: 10px; font-weight: bold; }
+        .post-body { color: #ccc; }
+        .post-image { max-width: 100%; border: 2px solid #444; margin-top: 10px; }
+
+        /* ========== MODAIS ========== */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9); justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal-content {
+            background: #000; border: 4px solid #fff; padding: 30px;
+            width: 90%; max-width: 500px; position: relative; max-height: 90vh; overflow-y: auto;
+        }
+        .close-modal {
+            position: absolute; top: 10px; right: 15px; color: #fff;
+            font-size: 24px; cursor: pointer; font-family: 'VT323', monospace;
+        }
+        .modal-content h2 { margin-bottom: 20px; font-size: 16px; text-align: center; }
+        .modal-content input, .modal-content textarea {
+            width: 100%; padding: 10px; margin-bottom: 15px; background: #111;
+            border: 2px solid #444; color: #fff; font-family: 'VT323', monospace; font-size: 18px;
+        }
+        .modal-content textarea { resize: vertical; min-height: 100px; }
+        .modal-content button[type="submit"] {
+            width: 100%; padding: 10px; background: #fff; color: #000;
+            border: none; font-size: 12px; cursor: pointer;
+        }
+        .modal-content p { text-align: center; margin-bottom: 15px; font-size: 18px; }
+
+        footer {
+            text-align: center; padding: 20px; font-size: 16px; color: #555;
+            border-top: 1px solid #333; width: 100%; max-width: 900px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="logo">LOBODEFOGO</div>
+        <div style="font-size: 14px; color: #888;">ARQUIVO PÚBLICO</div>
+    </header>
+
+    <!-- SEÇÃO PRINCIPAL -->
+    <section class="hero-section">
+        <h1>JÁ SONHOU<br>COM ESSE<br>GURI?</h1>
+        <div class="imagem-container">
+            <img src="guri.jpg" alt="O Guri Desconhecido">
+        </div>
+        <p class="subtexto">
+            Toda noite, ao redor de São José, centenas de pessoas reconhecem esse homem em suas memórias na Escola do Mar Flávia Scarpelli Leite. Se ele aparecer em suas lembranças também, ou se você tiver qualquer informação, por favor nos contate.
+        </p>
+    </section>
+
+    <!-- NAVEGAÇÃO -->
+    <nav>
+        <button class="tab-btn active" onclick="openTab(event, 'home')">INÍCIO</button>
+        <button class="tab-btn" onclick="openTab(event, 'depoimentos')">DEPOIMENTOS</button>
+        <button class="tab-btn" onclick="openTab(event, 'avistamentos')">AVISTAMENTOS</button>
+        <button class="tab-btn" onclick="openTab(event, 'documentos')">DOCUMENTOS</button>
+        <button class="tab-btn" onclick="openTab(event, 'sobre')">SOBRE NÓS</button>
+    </nav>
+
+    <main>
+        <div id="home" class="tab-content active">
+            <div class="forum-header"><h2>ÚLTIMAS ATUALIZAÇÕES</h2></div>
+            <p style="color:#888; text-align:center;">Selecione uma aba acima para investigar os arquivos.</p>
+        </div>
+
+        <div id="depoimentos" class="tab-content">
+            <div class="forum-header">
+                <h2>FÓRUM: DEPOIMENTOS DE SONHOS</h2>
+                <button class="btn-new-post" onclick="abrirModalNovoPost('depoimento')">NOVO RELATO</button>
+            </div>
+            <div id="lista-depoimentos"></div>
+        </div>
+
+        <div id="avistamentos" class="tab-content">
+            <div class="forum-header">
+                <h2>AVISTAMENTOS REAIS</h2>
+                <button class="btn-new-post" onclick="abrirModalNovoPost('avistamento')">RELATAR AVISTAMENTO</button>
+            </div>
+            <div id="lista-avistamentos"></div>
+        </div>
+
+        <div id="documentos" class="tab-content">
+            <div class="forum-header"><h2>ARQUIVOS RECUPERADOS</h2></div>
+            <p style="color:#888; margin-top:20px;">Nenhum documento descriptografado disponível no momento.</p>
+        </div>
+
+        <div id="sobre" class="tab-content">
+            <div class="forum-header"><h2>QUEM SOMOS</h2></div>
+            <p style="margin-top:20px; line-height:1.6;">Somos um grupo independente de pesquisa onírica e anomalias locais.</p>
+        </div>
+    </main>
+
+    <!-- MODAL DE CRIAR POST -->
+    <div id="postModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('postModal')">X</span>
+            <h2 id="post-modal-title">NOVO RELATO</h2>
+            <form id="form-post" onsubmit="criarPost(event)">
+                <input type="hidden" id="post-category" value="">
+                
+                <input type="text" id="post-username-input" placeholder="SEU NOME DE INVESTIGADOR (EX: ANÔNIMO_07)" required>
+                <input type="text" id="post-title-input" placeholder="TÍTULO DO RELATO" required>
+                <textarea id="post-content-input" placeholder="DESCREVA SUA EXPERIÊNCIA..." required></textarea>
+                
+                <label style="font-size:14px; color:#888;">Anexar Foto (Opcional):</label>
+                <input type="file" id="post-image-input" accept="image/*">
+                <button type="submit" style="margin-top: 15px;">ENVIAR PARA ANÁLISE</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2023 lobodefogo - Todos os direitos reservados. <br>
+        <span style="font-size:14px;">As publicações passam por análise antes de serem exibidas.</span>
+    </footer>
+
+    <!-- BIBLIOTECA DO SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        // ==========================================
+        // CONFIGURAÇÃO DO SUPABASE
+        // ==========================================
+        const SUPABASE_URL = 'https://fuznunavrhpcyfbnzzlb.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ1em51bmF2cmhwY3lmYm56emxiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MzY1OTQsImV4cCI6MjExMjExMjU5NH0.ERZUdplvhl-XwhQQG9EsGGTvBFgPLGvgwBW9EG6rI0M';
+        
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // ==========================================
+        // LÓGICA DAS ABAS E MODAIS
+        // ==========================================
+        function openTab(evt, tabName) {
+            let tabContents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContents.length; i++) tabContents[i].classList.remove("active");
+            let tabBtns = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabBtns.length; i++) tabBtns[i].classList.remove("active");
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        function openModal(modalId) { document.getElementById(modalId).style.display = "flex"; }
+        function closeModal(modalId) { document.getElementById(modalId).style.display = "none"; }
+        
+        window.onclick = function(event) {
+            let modals = document.getElementsByClassName('modal-overlay');
+            for (let i = 0; i < modals.length; i++) {
+                if (event.target == modals[i]) modals[i].style.display = "none";
+            }
+        }
+
+        // ==========================================
+        // SISTEMA DE POSTS (SEM LOGIN)
+        // ==========================================
+        function abrirModalNovoPost(categoria) {
+            document.getElementById('post-category').value = categoria;
+            document.getElementById('post-modal-title').innerText = categoria === 'depoimento' ? 'NOVO RELATO' : 'RELATAR AVISTAMENTO';
+            openModal('postModal');
+        }
+
+        async function criarPost(event) {
+            event.preventDefault();
+            const btnSubmit = event.target.querySelector('button[type="submit"]');
+            btnSubmit.innerText = "ENVIANDO...";
+            btnSubmit.disabled = true;
+
+            const categoria = document.getElementById('post-category').value;
+            const username = document.getElementById('post-username-input').value;
+            const titulo = document.getElementById('post-title-input').value;
+            const conteudo = document.getElementById('post-content-input').value;
+            const fileInput = document.getElementById('post-image-input');
+            let imageUrl = null;
+
+            try {
+                // 1. Upload de Imagem (se houver)
+                if (fileInput.files.length > 0) {
+                    const file = fileInput.files[0];
+                    const fileExt = file.name.split('.').pop();
+                    const fileName = `${Date.now()}.${fileExt}`;
+
+                    const { data: uploadData, error: uploadError } = await supabaseClient.storage
+                        .from('fotos-avistamentos')
+                        .upload(fileName, file);
+
+                    if (uploadError) throw new Error("Erro no upload da imagem: " + uploadError.message);
+
+                    const { data: urlData } = supabaseClient.storage
+                        .from('fotos-avistamentos')
+                        .getPublicUrl(fileName);
+                    
+                    imageUrl = urlData.publicUrl;
+                }
+
+                // 2. Salvar no Banco de Dados
+                const { error: dbError } = await supabaseClient
+                    .from('posts')
+                    .insert([{
+                        username: username, // Agora salvamos o nome direto
+                        category: categoria,
+                        title: titulo,
+                        content: conteudo,
+                        image_url: imageUrl,
+                        is_approved: false // Fica pendente para você aprovar no painel
+                    }]);
+
+                if (dbError) throw new Error("Erro ao salvar post: " + dbError.message);
+
+                alert("Relato enviado com sucesso! Ele aparecerá no site após ser verificado pelo administrador.");
+                closeModal('postModal');
+                document.getElementById('form-post').reset();
+
+            } catch (error) {
+                alert(error.message);
+            } finally {
+                btnSubmit.innerText = "ENVIAR PARA ANÁLISE";
+                btnSubmit.disabled = false;
+            }
+        }
+
+        // Carregar Posts do Banco e Jogar na Tela
+        async function carregarPosts() {
+            const { data: posts, error } = await supabaseClient
+                .from('posts')
+                .select('*')
+                .eq('is_approved', true)
+                .order('created_at', { ascending: false });
+
+            if (error) {
+                console.error("Erro ao carregar posts:", error);
+                return;
+            }
+
+            document.getElementById('lista-depoimentos').innerHTML = '';
+            document.getElementById('lista-avistamentos').innerHTML = '';
+
+            posts.forEach(post => {
+                const dataFormatada = new Date(post.created_at).toLocaleDateString('pt-BR');
+                
+                const postHTML = `
+                    <div class="forum-post">
+                        <div class="post-info">
+                            <span>Usuário: <b>${post.username}</b></span>
+                            <span>Data: ${dataFormatada}</span>
+                        </div>
+                        <div class="post-title">${post.title}</div>
+                        <div class="post-body">${post.content}</div>
+                        ${post.image_url ? `<img src="${post.image_url}" class="post-image" alt="Anexo">` : ''}
+                    </div>
+                `;
+
+                if (post.category === 'depoimento') {
+                    document.getElementById('lista-depoimentos').innerHTML += postHTML;
+                } else if (post.category === 'avistamento') {
+                    document.getElementById('lista-avistamentos').innerHTML += postHTML;
+                }
+            });
+        }
+
+        // Inicialização
+        async function init() {
+            await carregarPosts();
+        }
+        
+        init();
+    </script>
+</body>
+</html>
